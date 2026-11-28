@@ -166,7 +166,15 @@ def main():
     target = {"reel_60": 60, "reel_30": 30}.get(ans.get("format"))
     if target and intake["cut_seconds"] > target + 5:
         plan["_todo"].append(f"trim to ~{target}s: pick the strongest spans with skills/yt-shorts, re-run --analyze with --drop")
-    if os.path.exists(W("plan.json")) and "--fresh-plan" not in a:
+    if "--auto-gfx" in a and speech:   # no AI assistant: build the style's graphics from the speaker's words (scripts/auto_graphics.py)
+        import auto_graphics as AG
+        ww = load(W(plan["words"]))
+        plan["inserts"], plan["overlays"], said = AG.build(plan, ww, ans.get("style", "mixed"), ans.get("extras", []), intake["cut_seconds"])
+        plan["_todo"] = [x for x in plan["_todo"] if x not in ("graphics", "effects")]
+        plan["_auto_graphics"] = said
+        print("  automatic graphics:", "; ".join(said) or "none", flush=True)
+        LL.note(work, "graphics made from your words: " + ("; ".join(said) or "none"))
+    elif os.path.exists(W("plan.json")) and "--fresh-plan" not in a:
         old = load(W("plan.json")); plan["inserts"], plan["overlays"] = old.get("inserts", []), old.get("overlays", [])
     json.dump(plan, open(W("plan.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     LL.step(work, "style", "done", f"{sty['label']}, {plan['caption_style']} captions" + (", music" if plan.get("music") else ""),

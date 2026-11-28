@@ -79,8 +79,10 @@ flowchart LR
    you want to touch it up in FilmCraft afterwards. Press **Start editing**.
 4. **Your AI assistant plans the edit** from your transcript: which card goes where, what it says (in your own
    words, run through the humanizer so it never sounds AI-written), which stickers pop up when you name something.
-   No assistant listening? The page makes the automatic edit itself: cuts, voice, captions, colour, zoom-ins and
-   music, without hand-made cards.
+   No assistant listening? The page makes the automatic edit itself: cuts, voice, captions, colour, zoom-ins,
+   music, and the style's graphics built from your own words (a title in the first second, numbered points,
+   stickers, a checklist and a closing line). An assistant writes better-fitting cards, but every style still looks
+   like itself without one.
 5. **The page shows the work live**: graphics appear as they are made, the render percentage climbs, then the
    finished video plays there.
 6. **Optional**: FilmCraft opens with everything on a real timeline for hand changes.

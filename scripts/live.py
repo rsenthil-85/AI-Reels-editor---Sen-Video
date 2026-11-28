@@ -91,12 +91,12 @@ def run_auto(ch, src, ed):
             time.sleep(1)
         ans = {"style": ch["style"] if ch["style"] != "describe" else "mixed",
                "format": {"full": "reel_full", "60": "reel_60", "30": "reel_30"}[ch["length"]],
-               "extras": [x for x in ch["extras"] if x in ("music", "zooms", "bg_replace")]}
+               "extras": [x for x in ch["extras"] if x in ("music", "zooms", "bg_replace", "stickers", "checklist", "toon")]}
         if ch.get("captions") not in (None, "", "style"): ans["captions"] = ch["captions"]
         if ch.get("caption_color"): ans["caption_color"] = ch["caption_color"]
         ap = os.path.join(ed, "answers.json"); json.dump(ans, open(ap, "w", encoding="utf-8"), indent=1)
         open(os.path.join(ed, "choice.taken"), "w").write("auto")
-        subprocess.Popen([sys.executable, os.path.join(HERE, "autoedit.py"), src, "--answers", ap],
+        subprocess.Popen([sys.executable, os.path.join(HERE, "autoedit.py"), src, "--answers", ap, "--auto-gfx"],
                          stdout=open(os.path.join(ed, "auto_edit.log"), "w"), stderr=subprocess.STDOUT)
     threading.Thread(target=go, daemon=True).start()
 
@@ -356,7 +356,7 @@ class H(BaseHTTPRequestHandler):
             LL.note(ED, "choice received: " + lbl)
             if ch["finish"] == "filmcraft": LL.step(ED, "filmcraft", "todo", "after the edit is finished")
             if SRC and (AUTO or not agent_listening()):   # nobody to hand it to: edit it here so the page never waits forever
-                if not AUTO: LL.note(ED, "no AI agent is listening, so the automatic edit runs (no hand-made graphics); ask in the chat for the full version")
+                if not AUTO: LL.note(ED, "no AI assistant is waiting on this page, so the editor makes the style's graphics itself from your words. For graphics written by an assistant, ask it in the chat")
                 LL.step(ED, "style", "doing", f"{lbl} - automatic edit")
                 run_auto(ch, SRC, ED)
             return self.send_json({"ok": True, "choice": ch})

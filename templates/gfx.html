@@ -152,8 +152,9 @@ async function build(){
   S.innerHTML=`<div class="abs" id="bd" style="left:0;right:0;top:${y-bh/2}px;height:${bh}px;background:${P('band')||'rgba(8,8,10,.92)'};display:flex;flex-direction:column;align-items:center;justify-content:center;border-top:2px solid rgba(255,255,255,.85);border-bottom:2px solid rgba(255,255,255,.85)">
    <div id="b1" style="font-family:Blk;font-size:${bh*.36}px;letter-spacing:-.03em;color:${P('c1')||'#3BEA5C'};white-space:nowrap;line-height:1.05">${esc(P('l1'))}</div>
    <div id="b2" style="font-family:Pop;font-style:italic;font-weight:300;font-size:${bh*.27}px;letter-spacing:-.02em;color:#fff;white-space:nowrap;line-height:1.1">${esc(P('l2'))}</div></div>`;
-  const fit=e=>{const s=Math.min(1,W*.94/e.scrollWidth);e.style.transform=`scale(${s})`};fit(document.getElementById('b1'));fit(document.getElementById('b2'));
-  render=t=>{const o=1-outT(t),k=eo(seg(t,0,.3));const b=document.getElementById('bd');b.style.opacity=o;b.style.clipPath=`inset(0 ${(1-k)*50}% 0 ${(1-k)*50}%)`;
+  const fit=e=>{const s=Math.min(1,W*.94/e.scrollWidth);e.style.transform=`scale(${s})`};let fitted=0;
+  render=t=>{if(!fitted){fitted=1;fit(document.getElementById('b1'));fit(document.getElementById('b2'))}   // after the fonts load: a wide line shrinks to fit
+   const o=1-outT(t),k=eo(seg(t,0,.3));const b=document.getElementById('bd');b.style.opacity=o;b.style.clipPath=`inset(0 ${(1-k)*50}% 0 ${(1-k)*50}%)`;
    ['b1','b2'].forEach((id,i)=>{const e=document.getElementById(id);const q=eo(seg(t,.15+i*.12,.45+i*.12));e.style.opacity=q;e.style.translate=`0 ${(1-q)*12}px`})};
  }
  else if(TYPE==='bignum'){ // studio list: giant slanted lime number on the left of a full-screen B-roll (ref 7)

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.12.8 - 2026-11-28
+- The automatic edit now makes each style's graphics by itself (scripts/auto_graphics.py). Before, when no AI
+  assistant was waiting on the page (ChatGPT Codex, OpenCode, a local model, or no AI), Bold B-roll came out as
+  face and captions only, and the stickers and checklist you ticked were dropped. Now it adds, from the speaker's
+  own words: a title in the first second, numbered full-screen points (phone mock-up, cartoon or card, by style),
+  stickers on words that have an icon, the checklist if ticked, and a closing line from the last sentence.
+  Measured on a 37 s Tamil test video, Bold B-roll: 9 graphics, 2 min 12 s from Start to the finished file.
+- The hook band shrinks a long title to fit after its fonts load (it was cut off at the edges).
+
 ## 1.12.7 - 2026-11-28
 - Fix: the page said "Editing with these choices..." before you pressed Start. A choice saved in an earlier run
   whose edit never happened (the listening step had failed) was taken as an edit in progress. Now a new listen

@@ -33,7 +33,8 @@ tell the user to double-click `start.bat` in this folder.
    and 2 in its own window and opens the browser.
 4. The user drops the video on the page and picks style, captions, length and extras. To add hand-made graphics,
    run `scripts\wait_choice.py` and follow "Run it with any assistant" below; if no assistant is listening, the page
-   makes the automatic edit by itself.
+   makes the automatic edit by itself, including the style's graphics (scripts/auto_graphics.py, rule-based, from
+   the transcript). Graphics an assistant writes by hand fit better, so listen when you can.
 
 ## What this is
 
